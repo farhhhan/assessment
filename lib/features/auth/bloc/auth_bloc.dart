@@ -3,7 +3,6 @@ import '../repositories/auth_repository.dart';
 import 'auth_event.dart';
 import 'auth_state.dart';
 
-/// Coordinates authentication state between [LoginScreen] and [AuthRepository].
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   AuthBloc(this._authRepository) : super(const AuthInitial()) {
     on<AuthCheckRequested>(_onAuthCheckRequested);

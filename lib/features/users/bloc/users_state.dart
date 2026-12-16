@@ -25,7 +25,6 @@ class UsersState extends Equatable {
   final bool isAddingUser;
   final String? errorMessage;
 
-  /// Filters loaded users by [searchQuery] (name or phone) and [selectedCategory].
   List<UserModel> get filteredUsers {
     final query = searchQuery.trim().toLowerCase();
     return allUsers.where((user) {
