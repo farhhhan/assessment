@@ -21,6 +21,7 @@ class UsersBloc extends Bloc<UsersEvent, UsersState> {
     UsersFetchInitial event,
     Emitter<UsersState> emit,
   ) async {
+    _lastDocument = null;
     emit(state.copyWith(status: UsersStatus.loading));
     try {
       final result = await _userRepository.fetchUsers();

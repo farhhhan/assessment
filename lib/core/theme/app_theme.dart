@@ -1,9 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'app_colors.dart';
 
 /// Application-wide Material theme configuration.
 class AppTheme {
   AppTheme._();
+
+  /// Black status bar with white icons/text across Android & iOS.
+  static const SystemUiOverlayStyle darkStatusBarOverlay = SystemUiOverlayStyle(
+    statusBarColor: AppColors.primaryBlack,
+    statusBarIconBrightness: Brightness.light,
+    statusBarBrightness: Brightness.dark,
+  );
 
   static ThemeData get lightTheme {
     return ThemeData(
@@ -17,6 +25,7 @@ class AppTheme {
         backgroundColor: AppColors.primaryBlack,
         foregroundColor: Colors.white,
         elevation: 0,
+        systemOverlayStyle: darkStatusBarOverlay,
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
@@ -33,6 +42,14 @@ class AppTheme {
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: const BorderSide(color: AppColors.primaryBlack, width: 1.5),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: AppColors.errorRed),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: AppColors.errorRed, width: 1.5),
         ),
       ),
       floatingActionButtonTheme: const FloatingActionButtonThemeData(

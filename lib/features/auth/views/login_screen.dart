@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/responsive.dart';
 import '../bloc/auth_bloc.dart';
 import '../bloc/auth_event.dart';
@@ -16,23 +18,34 @@ class LoginScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      body: BlocListener<AuthBloc, AuthState>(
-        listener: (context, state) {
-          if (state is AuthError) {
-            ScaffoldMessenger.of(context)
-              ..hideCurrentSnackBar()
-              ..showSnackBar(
-                SnackBar(
-                  content: Text(state.message),
-                  backgroundColor: AppColors.errorRed,
-                ),
-              );
-          }
-        },
-        child: SafeArea(
-          child: LayoutBuilder(
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: AppTheme.darkStatusBarOverlay,
+      child: Scaffold(
+        backgroundColor: Colors.white,
+        body: BlocListener<AuthBloc, AuthState>(
+          listener: (context, state) {
+            if (state is AuthError) {
+              ScaffoldMessenger.of(context)
+                ..hideCurrentSnackBar()
+                ..showSnackBar(
+                  SnackBar(
+                    content: Text(state.message),
+                    backgroundColor: AppColors.errorRed,
+                  ),
+                );
+            }
+          },
+          child: Column(
+            children: [
+              Container(
+                width: double.infinity,
+                height: MediaQuery.paddingOf(context).top,
+                color: AppColors.primaryBlack,
+              ),
+              Expanded(
+                child: SafeArea(
+                  top: false,
+                  child: LayoutBuilder(
             builder: (context, constraints) {
               final imageHeight = (constraints.maxHeight * 0.7).clamp(130.0, 230.0);
               final imageWidth = (constraints.maxWidth * .8).clamp(180.0, 300.0);
@@ -215,6 +228,10 @@ class LoginScreen extends StatelessWidget {
                 ),
               );
             },
+          ),
+        ),
+              ),
+            ],
           ),
         ),
       ),
