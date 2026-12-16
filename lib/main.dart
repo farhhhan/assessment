@@ -43,7 +43,7 @@ class TotalXApp extends StatelessWidget {
           ),
         ],
         child: MaterialApp(
-          title: 'Total-X Users',
+          title: 'Total-X',
           debugShowCheckedModeBanner: false,
           theme: AppTheme.lightTheme,
           home: BlocBuilder<AuthBloc, AuthState>(

@@ -11,6 +11,7 @@ import 'package:assesment/features/auth/models/auth_user_model.dart';
 import 'package:assesment/features/auth/repositories/auth_repository.dart';
 import 'package:assesment/features/auth/views/login_screen.dart';
 import 'package:assesment/features/users/bloc/users_bloc.dart';
+import 'package:assesment/features/users/models/paginated_model.dart';
 import 'package:assesment/features/users/models/user_model.dart';
 import 'package:assesment/features/users/repositories/user_repository.dart';
 import 'package:assesment/features/users/views/home_screen.dart';
