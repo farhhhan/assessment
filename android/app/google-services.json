@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "881526736783",
+    "project_id": "ebook-flutter-app",
+    "storage_bucket": "ebook-flutter-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:881526736783:android:928d4f28765db608d5edfa",
+        "android_client_info": {
+          "package_name": "com.example.assesment"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAAZdl3NrOigspVRIwSyc3F4GSz9NymQ7s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

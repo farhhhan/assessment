@@ -1,30 +1,26 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:assesment/main.dart';
+import 'package:assesment/core/utils/age_category.dart';
+import 'package:assesment/core/utils/validators.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  group('AgeCategory', () {
+    test('younger matches ages below 60 and older matches 60+', () {
+      expect(AgeCategory.younger.matches(59), isTrue);
+      expect(AgeCategory.younger.matches(60), isFalse);
+      expect(AgeCategory.older.matches(60), isTrue);
+      expect(AgeCategory.older.matches(59), isFalse);
+      expect(AgeCategory.all.matches(25), isTrue);
+    });
+  });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  group('Validators', () {
+    test('validates name, age, and phone number', () {
+      expect(Validators.validateName(''), isNotNull);
+      expect(Validators.validateName('Sam'), isNull);
+      expect(Validators.validateAge('abc'), isNotNull);
+      expect(Validators.validateAge('34'), isNull);
+      expect(Validators.validatePhone('123'), isNotNull);
+      expect(Validators.validatePhone('9876543210'), isNull);
+    });
   });
 }
